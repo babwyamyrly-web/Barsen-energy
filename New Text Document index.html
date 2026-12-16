@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BARSEN ENERGY | Beyond Drilling. Beyond Limits.</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#080a0c;color:#f4f3ef;font-family:Manrope,sans-serif}
+:root{--gold:#c9a45b;--light:#e8c77e;--muted:#a0a8ac}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1150px,90%);margin:auto}
+header{height:80px;position:fixed;top:0;width:100%;background:#080a0ce8;backdrop-filter:blur(15px);z-index:10;border-bottom:1px solid #ffffff18}
+nav{height:100%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:800;letter-spacing:5px;color:#ddd}
+.logo span{display:block;color:var(--gold);font-size:9px;letter-spacing:7px}
+nav ul{display:flex;gap:25px;list-style:none;font-size:11px;text-transform:uppercase}
+nav a:hover{color:var(--light)}
+.hero{height:100vh;min-height:680px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080a0c 5%,#080a0cdd 45%,#080a0c55),url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-content{padding-top:70px;position:relative;z-index:2}
+.eyebrow{color:var(--light);font-size:10px;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(48px,8vw,90px);line-height:1.03;margin:25px 0;font-weight:700;letter-spacing:-4px}
+.outline{color:transparent;-webkit-text-stroke:1px var(--light)}
+.hero p{max-width:530px;color:#c0c5c6;font-size:14px;line-height:2;margin-bottom:30px}
+.btn{display:inline-block;padding:15px 22px;background:var(--gold);color:#111;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--light);transform:translateY(-3px)}
+section{padding:100px 0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:500;line-height:1.15;margin:15px 0 25px}
+.gold{color:var(--light)}
+p{color:var(--muted);font-size:13px;line-height:2}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-img{height:420px;background:url('https://images.unsplash.com/photo-1513828583688-c52646e6b309?auto=format&fit=crop&w=1000&q=85') center/cover;border:1px solid #c9a45b66}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.focus{background:#0e1214}
+.card{background:#171c1f;border:1px solid #ffffff12;padding:28px;min-height:245px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card b{color:var(--gold);font-size:12px}
+.card h3{font-size:18px;margin:25px 0 12px}
+.gallery{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}
+.photo{height:440px;position:relative;overflow:hidden;background:#15191b}
+.photo img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:.6s}
+.photo:hover img{transform:scale(1.05)}
+.photo div{position:absolute;bottom:25px;left:25px;right:20px}
+.photo h3{font-size:22px;margin:10px 0}
+.stack{display:grid;gap:15px}
+.stack .photo{height:212px}
+.ai{background:#101618}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.ai-art{height:400px;position:relative;background:linear-gradient(#07101388,#07101399),url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=85') center/cover;border:1px solid #ffffff22;display:grid;place-items:center}
+.core{width:125px;height:125px;border:1px solid var(--light);border-radius:50%;display:grid;place-items:center;color:var(--light);font-size:32px;font-weight:800;box-shadow:0 0 50px #c9a45b55;animation:pulse 3s infinite}
+@keyframes pulse{50%{box-shadow:0 0 90px #c9a45b88}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+.tags span{border:1px solid #c9a45b66;padding:9px;color:var(--light);font-size:9px;letter-spacing:1px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.person{padding:35p
+
+x;background:#151a1d;border:1px solid #ffffff16}
+.person small{color:var(--gold);letter-spacing:2px;text-transform:uppercase;font-size:10px}
+.person h3{font-size:24px;margin-top:17px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.contact-item{padding:18px 0;border-bottom:1px solid #ffffff22}
+.contact-item small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-bottom:10px}
+footer{padding:30px 0;border-top:1px solid #ffffff22;text-align:center;color:#818a8e;font-size:10px;letter-spacing:2px}
+.reveal{animation:appear 1s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== RIGS (دکل‌های متحرک) ===== */
+.rigs{position:absolute;bottom:0;right:0;width:55%;height:100%;pointer-events:none;z-index:1;opacity:.85}
+.rig{position:absolute;bottom:0;animation:bob 6s ease-in-out infinite}
+.rig-1{right:8%;width:170px;animation-delay:0s}
+.rig-2{right:32%;width:120px;animation-delay:1.5s;opacity:.75}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.rig svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 18px #c9a45b55)}
+.derrick-line{stroke:var(--light);stroke-width:1.6;fill:none;opacity:.9}
+.derrick-thin{stroke:var(--gold);stroke-width:1;opacity:.55}
+.cross-brace{stroke:var(--light);stroke-width:1.2;opacity:.7}
+.rig-beam{transform-origin:center;animation:swing 2.4s ease-in-out infinite}
+.rig-2 .rig-beam{animation-duration:3s}
+@keyframes swing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.beacon{fill:var(--light);animation:blink 1.4s infinite}
+.rig-2 .beacon{animation-delay:.7s}
+@keyframes blink{0%,100%{opacity:1;filter:drop-shadow(0 0 6px #e8c77e)}50%{opacity:.25}}
+.pump-arm{transform-origin:120px 170px;animation:pump 1.6s ease-in-out infinite}
+.rig-2 .pump-arm{animation-duration:2s}
+@keyframes pump{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
+.rig-base{fill:#12171a;stroke:var(--gold);stroke-width:1}
+
+@media(max-width:800px){
+nav ul{gap:10px;font-size:9px}
+.about,.ai-grid,.contact-grid{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr 1fr}
+.gallery{grid-template-columns:1fr}
+.stack{grid-template-columns:1fr 1fr}
+.stack .photo{height:200px}
+.rigs{width:70%;opacity:.55}
+.rig-1{width:130px}
+.rig-2{width:95px}
+}
+@media(max-width:520px){
+nav ul{display:none}
+.hero{background-position:60% center}
+h1{font-size:49px;letter-spacing:-2px}
+.cards,.people{grid-template-columns:1fr}
+.stack{grid-template-columns:1fr}
+.stack .photo{height:220px}
+section{padding:75px 0}
+.rigs{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a href="#home" class="logo">BARSEN<span>ENERGY</span></a>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#focus">Expertise</a></li>
+<li><a href="#reservoir">Reservoir</a></li>
+<li><a href="#ai">AI & Digital</a></li>
+<li><a href="#leadership">Leadership</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+  <!-- دو دکل نفتی متحرک -->
+  <div class="rigs">
+    <!-- دکل بزرگ -->
+    <div class="rig rig-1">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- پایه -->
+        <rect class="rig-base" x="10" y="240" width="180" height="14" rx="2"/>
+        <!-- بدنه دکل (ذوزنقه) -->
+        <path class="derrick-line" d="M60 240 L100 60 L140 240"/>
+        <path class="derrick-thin" d="M78 240 L100 150 L122 240"/>
+        <path class="derrick-thin" d="M90 240 L100 195 L110 240"/>
+        <!-- مهاربندها -->
+        <line class="cross-brace" x1="68" y1="200" x2="132" y2="200"/>
+        <line class="cross-brace" x1="76" y1="160" x2="124" y2="160"/>
+        <line class="cross-brace" x1="84" y1="120" x2="116" y2="120"/>
+        <line class="cross-brace" x1="92" y1="90" x2="108" y2="90"/>
+        <!-- چراغ هشدار -->
+        <circle class="beacon" cx="100" cy="52" r="5"/>
+        <!-- بازو متحرک (کابین) -->
+        <g class="rig-beam" transform="translate(100 70)">
+          <line x1="0" y1="0" x2="40" y2="-14" stroke="#e8c77e" strok
+
+e-width="2"/>
+          <line x1="0" y1="0" x2="40" y2="10" stroke="#c9a45b" stroke-width="2"/>
+          <circle cx="42" cy="-2" r="4" fill="#e8c77e"/>
+        </g>
+        <!-- پمپ متحرک -->
+        <g class="pump-arm">
+          <line x1="60" y1="240" x2="90" y2="170" stroke="#e8c77e" stroke-width="3"/>
+          <circle cx="90" cy="170" r="5" fill="#c9a45b"/>
+          <line x1="90" y1="170" x2="130" y2="190" stroke="#c9a45b" stroke-width="2"/>
+        </g>
+        <!-- خطوط زمین -->
+        <line x1="0" y1="240" x2="200" y2="240" stroke="#c9a45b" stroke-width="1" opacity=".5"/>
+      </svg>
+    </div>
+
+    <!-- دکل کوچک‌تر -->
+    <div class="rig rig-2">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg">
+        <rect class="rig-base" x="10" y="240" width="180" height="14" rx="2"/>
+        <path class="derrick-line" d="M65 240 L100 80 L135 240"/>
+        <path class="derrick-thin" d="M82 240 L100 165 L118 240"/>
+        <line class="cross-brace" x1="72" y1="205" x2="128" y2="205"/>
+        <line class="cross-brace" x1="80" y1="170" x2="120" y2="170"/>
+        <line class="cross-brace" x1="88" y1="135" x2="112" y2="135"/>
+        <circle class="beacon" cx="100" cy="74" r="4"/>
+        <g class="rig-beam" transform="translate(100 90)">
+          <line x1="0" y1="0" x2="34" y2="-10" stroke="#e8c77e" stroke-width="2"/>
+          <line x1="0" y1="0" x2="34" y2="8" stroke="#c9a45b" stroke-width="2"/>
+          <circle cx="36" cy="-1" r="3.5" fill="#e8c77e"/>
+        </g>
+        <g class="pump-arm">
+          <line x1="65" y1="240" x2="95" y2="180" stroke="#e8c77e" stroke-width="3"/>
+          <circle cx="95" cy="180" r="4.5" fill="#c9a45b"/>
+          <line x1="95" y1="180" x2="130" y2="198" stroke="#c9a45b" stroke-width="2"/>
+        </g>
+        <line x1="0" y1="240" x2="200" y2="240" stroke="#c9a45b" stroke-width="1" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+
+<div class="wrap hero-content">
+<div class="eyebrow">Energy · Engineering · Innovation</div>
+<h1>BEYOND<br><span class="outline">DRILLING.</span><br>BEYOND <span class="outline">LIMITS.</span></h1>
+<p>A forward-looking energy identity inspired by engineering excellence, technical curiosity and the evolving possibilities of the oil & gas industry.</p>
+<a class="btn" href="#about">Discover BARSEN ↗</a>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+<div class="about-img reveal"></div>
+<div class="reveal">
+<div class="eyebrow">01 / The identity</div>
+<h2>Energy is evolving.<br><span class="gold">So is the way</span> we think.</h2>
+<p>BARSEN ENERGY represents an ambitious perspective on the future of energy and petroleum engineering. Its identity brings together the strength of the energy sector, the precision of engineering and the potential of emerging technologies.</p>
+<p>Our focus is on ideas, disciplines and technologies shaping the next generation of energy solutions — with a mindset built around knowledge, collaboration and continuous progress.</p>
+</div>
+</div>
+</section>
+
+<section class="focus" id="focus">
+<div class="wrap">
+<div class="eyebrow">02 / Areas of focus</div>
+<h2>Built around <span class="gold">what’s next.</span></h2>
+<div class="cards">
+<div class="card"><b>01 —</b><h3>Drilling & Well Construction</h3><p>Well architecture, drilling technologies and engineering concepts supporting safe and efficient well delivery.</p></div>
+<div class="card"><b>02 —</b><h3>Well Completion & Stimulation</h3><p>Completion design, production enhancement and stimulation technologies, including hydraulic fracturing concepts.</p></div>
+<div class="card"><b>03 —</b><h3>Reservoir Engineering</h3><p>Reservoir characterization, fluid behaviour, dynamic modelling and data-informed subsurface understanding.</p></div>
+<div class="card"><b>04 —</b><h3>AI & Digital Solutions</h3><p>Machine learning, intelligent workflows and digital approaches for petroleum engineering challenges.</p></div>
+<div class="card"><b>05 —</b><h3>Simulation & Modelling</h3><p>Numerical simulation, scenario analysis and modelling techniques for subsurface syst
+
+ems.</p></div>
+<div class="card"><b>06 —</b><h3>WRFM & Production Thinking</h3><p>Well, reservoir and facilities management concepts focused on integrated production-system thinking.</p></div>
+</div>
+</div>
+</section>
+
+<section id="reservoir">
+<div class="wrap">
+<div class="eyebrow">03 / Subsurface intelligence</div>
+<h2>Seeing the reservoir<br><span class="gold">beneath the surface.</span></h2>
+<p>Visual references inspired by reservoir simulation, geological interpretation and digital representations of subsurface systems.</p>
+<br>
+<div class="gallery">
+<div class="photo"><img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=85" alt="Scientific modelling"><div><small class="gold">Reservoir engineering / 01</small><h3>3D Reservoir Simulation</h3><p>Visualizing geological structure, reservoir properties and dynamic behaviour through numerical models.</p></div></div>
+<div class="stack">
+<div class="photo"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=85" alt="Data visualization"><div><small class="gold">Subsurface modelling / 02</small><h3>Geological Models</h3></div></div>
+<div class="photo"><img src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=900&q=85" alt="Technical visualization"><div><small class="gold">Dynamic analysis / 03</small><h3>Pressure & Saturation</h3></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ai" id="ai">
+<div class="wrap ai-grid">
+<div>
+<div class="eyebrow">04 / AI & Digital Intelligence</div>
+<h2>Engineering meets <span class="gold">intelligence.</span></h2>
+<p>Artificial intelligence is opening new ways to interpret data, explore uncertainty and support engineering decisions. Its potential in petroleum engineering spans the subsurface-to-production value chain.</p>
+<p>From machine learning workflows to predictive analytics, digital twins and assisted history matching, data-driven methods can complement engineering judgement and domain knowledge.</p>
+<div class="tags"><span>Machine Learning</span><span>History Matching</span><span>Production Forecasting</span><span>Uncertainty Analysis</span><span>Digital Twin</span></div>
+</div>
+<div class="ai-art"><div class="core">AI</div></div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="eyebrow">05 / Our perspective</div>
+<h2>From data to <span class="gold">insight.</span></h2>
+<div class="cards">
+<div class="card"><b>01 / EXPLORE</b><h3>Ask better questions</h3><p>Understand the system, context and engineering challenge.</p></div>
+<div class="card"><b>02 / CONNECT</b><h3>Bring disciplines together</h3><p>Connect subsurface, wells, production and digital perspectives.</p></div>
+<div class="card"><b>03 / ANALYZE</b><h3>Use evidence thoughtfully</h3><p>Combine sound engineering principles with data and modelling.</p></div>
+</div>
+</div>
+</section>
+
+<section class="focus" id="leadership">
+<div class="wrap">
+<div class="eyebrow">06 / Leadership</div>
+<h2>People behind <span class="gold">the vision.</span></h2>
+<div class="people">
+<div class="person"><small>Chairman of the Board</small><h3>Mohsen Ahmadi</h3><p>BARSEN ENERGY</p></div>
+<div class="person"><small>Vice Chairman of the Board</small><h3>Amir Ali Babouei</h3><p>BARSEN ENERGY</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap contact-grid">
+<div>
+<div class="eyebrow">07 / Contact</div>
+<h2>Let’s start a<br><span class="gold">conversation.</span></h2>
+<p>For general enquiries and professional correspondence, reach out through the contact details below.</p>
+<br><a class="btn" href="mailto:barsenglobal@gmail.com">Email BARSEN ↗</a>
+</div>
+<div>
+<div class="contact-item"><small>Email</small><a href="mailto:barsenglobal@gmail.com">barsenglobal@gmail.com</a></div>
+<div class="contact-item"><small>Location</small><p>Iran, Tehran, Mir Damad, Zafar Street</p></div>
+<div class="contact-item"><small>Brand</small><p>BARSEN ENERGY — Beyond Drilling. Beyond Limits.</p></div>
+</div>
+</div>
+</section>
+
+<footer>
+BARSEN ENERGY &nb
+
+sp; | &nbsp; BEYOND DRILLING. BEYOND LIMITS. &nbsp; | &nbsp; © 2026
+</footer>
+</body>
+</html>
